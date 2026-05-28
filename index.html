@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Дуэль КНБ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Экран Меню -->
+    <div id="menu-screen" class="screen active">
+        <div class="pixel-menu">
+            <h1 class="glitch-text">БИТВА КНБ</h1>
+            <p class="subtitle">У ТЕБЯ ЕСТЬ 10 СЕКУНД НА ХОД</p>
+            <button class="menu-btn" onclick="startGame()">НАЧАТЬ ИГРУ</button>
+        </div>
+    </div>
+
+    <!-- Игровой Экран -->
+    <div id="game-screen" class="screen">
+        
+        <div class="top-bar">
+            <button class="back-btn" onclick="exitToMenu()">↩ МЕНЮ</button>
+            <!-- ТАЙМЕР ХОДА (10 сек) -->
+            <div id="timer-display" class="pixel-timer">10s</div>
+            <div id="round-title">РАУНД 1</div>
+        </div>
+
+        <!-- Боевая Арена -->
+        <div class="battle-arena" id="arena">
+            
+            <!-- Левая сторона: Персонаж Игрока -->
+            <div class="character-container player-side" id="player-character">
+                <div class="char-avatar">🤵‍♂️</div>
+                <div class="char-name">ИГРОК</div>
+                <div class="action-visual player-hand" id="player-hand-visual"></div>
+            </div>
+
+            <!-- Правая сторона: Персонаж Бота -->
+            <div class="character-container enemy-side" id="enemy-character">
+                <div class="char-avatar">🤵</div>
+                <div class="char-name">БОТ</div>
+                <div class="action-visual enemy-hand" id="enemy-hand-visual"></div>
+            </div>
+
+            <div class="hit-flash" id="hit-flash"></div>
+        </div>
+
+        <!-- ТЕКУЩИЙ СЧЕТ МАТЧА И ИНТЕРФЕЙС ЖИЗНЕЙ -->
+        <div class="hud-container">
+            
+            <!-- МГНОВЕННЫЙ СЧЕТ РАУНДОВ -->
+            <div class="live-scoreboard">
+                <div class="score-box">
+                    <span class="score-label">ИГРОК</span>
+                    <span id="score-player" class="score-number">0</span>
+                </div>
+                <div class="score-vs">VS</div>
+                <div class="score-box">
+                    <span class="score-label">БОТ</span>
+                    <span id="score-bot" class="score-number">0</span>
+                </div>
+            </div>
+
+            <!-- Текстовый статус боя -->
+            <div class="battle-status" id="battle-status">ЖДУ ТВОЙ ХОД...</div>
+
+            <!-- Здоровье Игрока -->
+            <div class="hp-wrapper player-hp">
+                <div class="hp-label">ИГРОК HP</div>
+                <div class="hp-bar-outer">
+                    <div class="hp-bar-inner" id="player-hp-bar" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- Здоровье Бота (Добавлено сюда!) -->
+            <div class="hp-wrapper enemy-hp">
+                <div class="hp-label">БОТ HP</div>
+                <div class="hp-bar-outer">
+                    <div class="hp-bar-inner" id="enemy-hp-bar" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопки выбора оружия -->
+        <div class="controls-panel" id="controls">
+            <div class="btn-grid">
+                <button class="action-btn" onclick="handleChoice('rock')">
+                    <span class="icon">✊</span><span class="label">КАМЕНЬ</span>
+                </button>
+                <button class="action-btn" onclick="handleChoice('scissors')">
+                    <span class="icon">✌️</span><span class="label">НОЖНИЦЫ</span>
+                </button>
+                <button class="action-btn" onclick="handleChoice('paper')">
+                    <span class="icon">✋</span><span class="label">БУМАГА</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Оверлей конца игры -->
+    <div id="match-overlay" class="overlay">
+        <div class="matrix-box">
+            <h2 id="match-result-title">КОНЕЦ ИГРЫ</h2>
+            <p id="match-result-desc">Результат</p>
+            <button class="menu-btn" onclick="exitToMenu()">В МЕНЮ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
